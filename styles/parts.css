@@ -1,0 +1,65 @@
+/* Детали, общие для экранов: стекло, кнопки, меню «Написать», нижнее меню. */
+.glass {
+  background: linear-gradient(150deg, var(--glass-1), var(--glass-2) 45%, var(--glass-1));
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), inset -1px -1px 0 var(--rim), 0 18px 40px -22px var(--drop);
+}
+@media (prefers-reduced-transparency: reduce) { .glass { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Приседает под пальцем и отпружинивает. */
+#app .tap { transition: scale .45s linear(0, .5 14%, 1.12 34%, .97 58%, 1), color .35s, background-color .25s, padding .35s; }
+#app .tap:active { scale: 1.05 .88; transition: scale .08s ease-out; }
+
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 24px; background: var(--button); color: var(--button-ink); font-weight: 600; text-decoration: none; }
+.field { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: var(--field); }
+
+/* ── «Написать» ── */
+.menu { position: relative; flex: none; }
+.menu-button { position: relative; height: 52px; padding: 0 28px; border-radius: 30px; color: var(--button-ink); font-size: 16px; font-weight: 600; }
+.goo, .goo-base { position: absolute; inset: 0; }
+.goo { filter: url(#goo); }
+.goo-base { border-radius: 30px; background: var(--button); }
+.goo .drop { background: var(--button); }
+.drop { position: absolute; right: 0; bottom: 0; width: 190px; height: 56px; border-radius: 28px; transform: scale(.3); transform-origin: 70% 60%; opacity: 0; }
+#app .drop { transition: transform .28s cubic-bezier(.5, 0, .8, .4), opacity .1s linear .18s; }
+#app .menu[data-open="1"] .drop {
+  transform: translateY(calc(-64px * var(--i) - 8px)); opacity: 1;
+  transition: transform .7s linear(0, .36 12%, .86 24%, 1.09 35%, 1.11 41%, 1.02 56%, .99 68%, 1) calc(var(--i) * 55ms), opacity .06s linear;
+}
+.drop-link { box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 22px; color: var(--button-ink); font-weight: 600; text-decoration: none; pointer-events: none; }
+.menu[data-open="1"] .drop-link { pointer-events: auto; }
+.drop-link canvas { width: 32px; height: 32px; }
+
+/* ── Нижнее меню ── */
+.dock { position: absolute; left: 50%; bottom: 22px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; height: 76px; padding: 8px; border-radius: 38px; font-size: 16px; font-weight: 600; white-space: nowrap; transform: translate(-50%, 140px); }
+.dock .menu-button { height: 60px; padding: 0 24px; }
+.dock-home { width: 52px; height: 60px; border-radius: 30px; }
+.dock-home canvas { width: 32px; height: 32px; margin: 0 auto; }
+.dock-tab { display: flex; align-items: center; height: 60px; padding: 0 12px; border-radius: 30px; font-size: 16px; font-weight: 600; }
+.dock-tab[aria-current] { padding: 0 22px; background: var(--active); }
+.dock-slot { flex: none; height: 56px; }
+#app .dock-slot { transition: width .3s ease; }
+.dock-who .dock-slot { width: 50px; }
+.dock-projects .dock-slot { width: 62px; }
+.dock-tab[aria-current] .dock-slot { width: 0; }
+.dock-title { padding-left: 8px; }
+.dock-tab[aria-current] .dock-title { padding-left: 0; }
+
+@media (max-width: 819px) {
+  .dock { bottom: 14px; gap: 2px; }
+  .dock .menu-button { padding: 0 14px; }
+  .dock-tab { padding: 0 7px; }
+  .dock-tab[aria-current] { padding: 0 14px; }
+  .dock-tab:not([aria-current]) .dock-title { display: none; }
+}
+@media (max-width: 359px) {
+  .dock { padding: 8px 6px; }
+  .dock .menu-button { padding: 0 11px; }
+  .dock-home { width: 40px; }
+  .dock-tab { padding: 0 2px; }
+  .dock-tab[aria-current] { padding: 0 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app .tap, #app .tap:active { scale: none; transition: none; }
+  #app .drop, #app .menu[data-open="1"] .drop { transition: opacity .2s; }
+}

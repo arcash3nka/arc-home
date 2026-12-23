@@ -1,0 +1,39 @@
+/* Шрифты и цвета интерфейса. Краски пейзажа лежат в src/world/themes.js. */
+@font-face{font-family:Handjet;font-weight:500;font-display:swap;src:url(../assets/fonts/handjet-cyrillic-500.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Handjet;font-weight:500;font-display:swap;src:url(../assets/fonts/handjet-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(../assets/fonts/onest-cyrillic-400.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(../assets/fonts/onest-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(../assets/fonts/onest-cyrillic-500.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(../assets/fonts/onest-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../assets/fonts/onest-cyrillic-600.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../assets/fonts/onest-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root {
+  --pixel: Handjet, ui-monospace, monospace;
+  --ink: #14113c;                       /* текст */
+  --button: #1d1470; --button-ink: #fff;
+  --active: rgba(255, 255, 255, .85);   /* выбранный раздел в меню */
+  --field: rgba(255, 255, 255, .8);
+  --line: rgba(29, 20, 112, .18);
+  --glass-1: rgba(255, 255, 255, .8); --glass-2: rgba(250, 248, 255, .62);
+  --rim: rgba(255, 255, 255, .9);       /* светлый край стекла */
+  --drop: rgba(24, 16, 70, .5);         /* тень */
+  --focus: #2b1fb0;
+  --sky: #7b73c9;                       /* фон, пока пейзаж не нарисован */
+}
+:root[data-theme="dark"] {
+  --ink: #f3f0ff;
+  --button: #d6d0ff; --button-ink: #14113c;
+  --active: rgba(255, 255, 255, .18);
+  --field: rgba(255, 255, 255, .14);
+  --line: rgba(255, 255, 255, .2);
+  --glass-1: rgba(92, 82, 196, .5); --glass-2: rgba(34, 27, 96, .62);
+  --rim: rgba(214, 208, 255, .38);
+  --drop: rgba(6, 3, 34, .75);
+  --focus: #ffd24a;
+  --sky: #1f1963;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-1: #f4f4fc; --glass-2: #f4f4fc; }
+  :root[data-theme="dark"] { --glass-1: #2a2370; --glass-2: #2a2370; }
+}

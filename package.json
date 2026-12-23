@@ -1,0 +1,10 @@
+{
+  "name": "arc-home",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node tools/dev.js",
+    "test": "node --test test/site.test.js"
+  }
+}

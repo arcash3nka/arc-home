@@ -1,0 +1,47 @@
+/* Каркас: слои, экраны, запасной вариант и отладка. */
+body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.45 Onest, system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.defs { position: absolute; }
+
+#app { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
+#app * { transition-property: color; transition-duration: .35s; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lamp { position: absolute; left: 0; top: 0; width: 120px; height: 120px; border-radius: 60px; }
+
+/* Внутренний экран: прокручивается сам, пейзаж стоит на месте. */
+.screen { position: absolute; inset: 0; overflow-y: auto; visibility: hidden; outline: none; scrollbar-width: none; }
+.screen::-webkit-scrollbar { width: 0; }
+#app .screen { transition: visibility 0s linear .22s; }
+#app .screen[data-on="1"] { visibility: visible; transition-delay: 0s; }
+
+.pixels { display: block; image-rendering: pixelated; }
+
+/* .isle выпрыгивает снизу, когда до него долистали. Порядок считает src/views/reveal.js. */
+.isle { transform: translateY(64px); opacity: 0; }
+#app .isle { transition: transform .2s ease-in, opacity .16s ease-in; }
+#app [data-on="1"] .isle[data-in] { transform: none; opacity: 1; transition: transform .75s cubic-bezier(.2, 1.25, .35, 1) var(--delay, .1s), opacity .25s linear var(--delay, .1s); }
+
+/* Запасной вариант показывается без скриптов, при поломке и если сайт грузится дольше шести секунд. */
+#plain { max-width: 32em; margin: 0 auto; padding: 18vh 24px; }
+#plain h1 { font: 500 96px/1 var(--pixel); }
+#plain a { color: inherit; }
+.js #plain { position: absolute; visibility: hidden; animation: show-plain 0s 6s forwards; }
+.js.broken #plain { visibility: visible; animation: none; }
+.js.ready #plain { display: none; }
+html:not(.js) #app, .broken #app { display: none; }
+@keyframes show-plain { to { visibility: visible; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #app .isle, #app [data-on="1"] .isle[data-in] { transform: none; transition: opacity .2s; }
+}
+
+/* Отладка: ошибки в предпросмотре и панель ?debug */
+#problems { position: fixed; z-index: 10; left: 16px; right: 16px; top: 16px; margin: 0; padding: 16px 20px; max-height: 60vh; overflow: auto; border-radius: 18px; background: #3b0a1c; color: #ffe3ea; font: 14px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+#debug { position: fixed; z-index: 9; right: 12px; top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(10, 8, 34, .88); color: #e9e6ff; font: 12px/1.45 ui-monospace, monospace; }
+#debug pre { margin: 0 0 8px; }
+#debug button { margin: 0 6px 8px 0; padding: 4px 9px; border-radius: 8px; background: #3a3190; color: #fff; }
+.show-slots [data-slot] { outline: 2px dashed #ff4f3c; outline-offset: -2px; }
